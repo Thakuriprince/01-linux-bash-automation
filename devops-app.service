@@ -1,0 +1,12 @@
+[Unit]
+Description=DevOps FastAPI Application
+After=network.target
+
+[Service]
+User=devopsapp
+WorkingDirectory=/opt/devops-app
+ExecStart=/opt/devops-app/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
